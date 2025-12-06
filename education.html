@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Education</title>
+    
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    
+    <style>
+        /* --- General and Navigation Styles --- */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #add8e6; 
+        }
+        header {
+            background-color: #FFFFFF;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            margin-bottom: 20px;
+        }
+        .logo {
+            font-weight: bold;
+            font-size: 24px;
+        }
+        nav a {
+            margin: 0 15px;
+            text-decoration: none;
+            color: #333;
+            font-size: 14px;
+        }
+        nav a:hover {
+            color: #007bff;
+        }
+        nav a.active {
+            color: #007bff;
+            font-weight: bold;
+        }
+        
+        /* --- Styles for the Education Content Container --- */
+        .education-wrapper {
+            max-width: 800px;
+            margin: 40px auto; 
+            padding: 20px;
+        }
+        .education-wrapper h2 {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #333;
+        }
+        
+        /* Flexbox container for the cards */
+        #education-cards {
+            display: flex;
+            gap: 20px; 
+            flex-wrap: wrap;
+            justify-content: center;
+            flex-direction: column; 
+        }
+        
+        /* Individual Card Styling */
+        .education-card {
+            background-color: #fff;
+            padding: 25px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            border-radius: 10px;
+            flex: 1 1 100%;
+            display: flex;
+            flex-direction: column;
+            border-left: 5px solid #007bff;
+        }
+
+        /* Image Placeholder Styling */
+        .card-image-placeholder {
+            height: 120px;
+            background-color: #f0f8ff;
+            border: 1px dashed #ccc;
+            border-radius: 5px;
+            margin-bottom: 15px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+        
+        .card-image-placeholder img {
+            max-width: 100%;
+            max-height: 100%;
+            /* 📌 THE FIX: Change object-fit from 'contain' to 'cover' */
+            object-fit: cover; 
+        }
+
+        .card-header {
+            font-size: 1.1em;
+            font-weight: bold;
+            color: #007bff; 
+            margin-bottom: 5px;
+        }
+        
+        .card-period {
+            font-size: 0.9em;
+            color: #6c757d; 
+            margin-bottom: 15px;
+        }
+        
+        .card-details {
+            font-size: 0.95em;
+            color: #333;
+            padding-top: 15px;
+            border-top: 1px dashed #e0e0e0;
+        }
+
+        @media (max-width: 768px) {
+            .education-wrapper {
+                margin: 20px;
+            }
+        }
+        
+        /* 📌 UPDATED FOOTER STYLES */
+        footer {
+            margin-top: 40px;
+            padding: 15px 20px; /* Increased padding */
+            background-color: #ffffff;
+            border-top: 1px solid #ccc;
+            text-align: center; /* Center everything in the footer */
+            font-size: 0.9em;
+            color: #555;
+        }
+        .footer-info {
+            margin-bottom: 10px; /* Space between the info lines and copyright */
+            padding-bottom: 10px;
+            border-bottom: 1px dashed #eee;
+        }
+        .footer-info p {
+            margin: 5px 0;
+        }
+        .last-updated {
+            font-style: italic;
+            color: #777;
+        }
+        @media (max-width: 500px) {
+            .footer-info p {
+                /* Makes recommended and resolution stack on tiny screens */
+                display: block; 
+                line-height: 1.4;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">ZAIYANI ZARLI</div>
+        <nav>
+            <a href="home.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="education.html" class="active">Education</a>
+            <a href="skills.html">Skills</a>
+            <a href="contact.html">Contacts</a>
+            <a href="achievement.html">Achievement</a>
+        </nav>
+        <div class="icons">
+        </div>
+    </header>
+
+    <div class="education-wrapper">
+        <h2>📚 My Educational Journey</h2>
+        
+        <div id="education-cards">
+            
+            <div class="education-card">
+                <div class="card-image-placeholder">
+                    <img src="img/education3.jpg" alt="UiTM Kedah Logo">
+                </div>
+                
+                <div>
+                    <div class="card-header">
+                        Bachelor of Information Science (Hons) Library Management
+                    </div>
+                    <p class="card-period">2023 - 2026 | UiTM Kedah</p>
+                </div>
+                
+                <div class="card-details">
+                    Current Status: Semester 5 student
+                </div>
+            </div>
+            
+            <div class="education-card">
+                <div class="card-image-placeholder">
+                    <img src="img/education2.jpg" alt="Kedah Matriculation Logo">
+                </div>
+
+                <div>
+                    <div class="card-header">
+                        Kedah Matriculation College
+                    </div>
+                    <p class="card-period">2022 - 2023 | Accounting Module</p>
+                </div>
+                
+                <div class="card-details">
+                     CGPA:3.13
+                </div>
+            </div>
+            
+            <div class="education-card">
+                <div class="card-image-placeholder">
+                    <img src="img/education1.jpg" alt="SMKA Baling Logo">
+                </div>
+
+                <div>
+                    <div class="card-header">
+                        Sekolah Menengah Kebangsaan Agama Baling
+                    </div>
+                    <p class="card-period">2017 - 2021 | Aliran Perakaunan (Accounting Stream)</p>
+                </div>
+                
+                <div class="card-details">
+                    SPM (2021): 4A 2B 3C 1D <br>
+                    PT3 (2019): 6A 3B 1C
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-info">
+            <p>
+                🌐 Recommended: Latest Chrome, Firefox, or Edge |
+                🖥️ Resolution: 1280x720 or higher
+            </p>
+            <p class="last-updated">
+                📅 Last Updated: 06 December 2025
+            </p>
+        </div>
+        <center>
+            <p>&copy; 2025 Zaiyani Zarli. Copyright. All rights reserved.</p>
+        </center>
+    </footer>
+
+</body>
+</html>

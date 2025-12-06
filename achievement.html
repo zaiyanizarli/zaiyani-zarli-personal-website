@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Achievement</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            /* 📌 FIX: Changed background-color to match the blue theme */
+            background-color: #add8e6;
+        }
+
+        header {
+            background-color: #FFFFFF;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            margin-bottom: 20px;
+        }
+
+        .logo {
+            font-weight: bold;
+            font-size: 24px;
+        }
+
+        nav {
+            display: flex;
+            justify-content: center;
+            flex: 1;
+        }
+
+        nav a {
+            margin: 0 15px;
+            text-decoration: none;
+            color: #333;
+            font-size: 14px;
+        }
+
+        nav a:hover {
+            color: #007bff;
+        }
+
+        nav a.active {
+            color: #007bff;
+            font-weight: bold;
+        }
+
+        /* Card and content styles */
+        .card-body {
+            padding: 15px;
+        }
+        .card-title {
+            font-size: 1.1em;
+        }
+        
+        /* Ensures the container sits well on the background */
+        .container.mt-4 {
+            padding-bottom: 20px;
+        }
+
+        /* 📌 UPDATED FOOTER STYLES */
+        footer {
+            margin-top: 40px;
+            padding: 15px 20px; /* Increased padding */
+            background-color: #ffffff;
+            border-top: 1px solid #ccc;
+            text-align: center; /* Center everything in the footer */
+            font-size: 0.9em;
+            color: #555;
+        }
+        .footer-info {
+            margin-bottom: 10px; /* Space between the info lines and copyright */
+            padding-bottom: 10px;
+            border-bottom: 1px dashed #eee;
+        }
+        .footer-info p {
+            margin: 5px 0;
+        }
+        .last-updated {
+            font-style: italic;
+            color: #777;
+        }
+        @media (max-width: 500px) {
+            .footer-info p {
+                /* Makes recommended and resolution stack on tiny screens */
+                display: block; 
+                line-height: 1.4;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="logo">ZAIYANI ZARLI</div>
+        <nav>
+            <a href="home.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="education.html">Education</a>
+            <a href="skills.html">Skills</a>
+            <a href="contact.html">Contacts</a>
+            <a href="achievement.html" class="active">Achievement</a>
+        </nav>
+    </header>
+
+    <div class="container mt-4">
+        <h2>🏆 Achievements & Awards</h2>
+        <hr>
+        <div class="row" id="awards-content"> 
+            
+            <div class="col-lg-4 col-md-6">
+                <div class="card bg-light mb-4">
+                    <div class="card-header text-center">2023</div>
+                    <div class="card-body">
+                        <h5 class="card-title text-center">Sijil Peringkat Kebangsaan</h5>
+                        <p class="card-text text-center text-muted">Kementerian Pendidikan Malaysia</p>
+                        <button type="button" class="btn btn-primary btn-block" data-toggle="modal"
+                            data-target="#kmkModal">View Certificate</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6">
+                <div class="card bg-light mb-4">
+                    <div class="card-header text-center">July 2021</div>
+                    <div class="card-body">
+                        <h5 class="card-title text-center">Online Chess Tournament</h5>
+                        <p class="card-text text-center text-muted">Minister of Education Malaysia</p>
+                        <button type="button" class="btn btn-primary btn-block" data-toggle="modal"
+                            data-target="#chessModal">View Certificate</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6">
+                <div class="card bg-light mb-4">
+                    <div class="card-header text-center">August 2021</div>
+                    <div class="card-body">
+                        <h5 class="card-title text-center">Chess Championship</h5>
+                        <p class="card-text text-center text-muted">X Chess Academy</p>
+                        <button type="button" class="btn btn-primary btn-block" data-toggle="modal"
+                            data-target="#chess2Modal">View Certificate</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6">
+                <div class="card bg-light mb-4">
+                    <div class="card-header text-center">2021</div>
+                    <div class="card-body">
+                        <h5 class="card-title text-center">Pertandingan Pengkarya Muda</h5>
+                        <p class="card-text text-center text-muted">Jabatan Pendidikan Negeri Kedah</p>
+                        <button type="button" class="btn btn-primary btn-block" data-toggle="modal"
+                            data-target="#pengkaryaModal">View Certificate</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6">
+                <div class="card bg-light mb-4">
+                    <div class="card-header text-center">April 2021</div>
+                    <div class="card-body">
+                        <h5 class="card-title text-center">All Star Youth</h5>
+                        <p class="card-text text-center text-muted">X Chess Academy</p>
+                        <button type="button" class="btn btn-primary btn-block" data-toggle="modal"
+                            data-target="#chess3Modal">View Certificate</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6">
+                <div class="card bg-light mb-4">
+                    <div class="card-header text-center">2023</div>
+                    <div class="card-body">
+                        <h5 class="card-title text-center">Lichess Application Online</h5>
+                        <p class="card-text text-center text-muted">Ministry of Education Malaysia</p>
+                        <button type="button" class="btn btn-primary btn-block" data-toggle="modal"
+                            data-target="#chess4Modal">View Certificate</button>
+                    </div>
+                </div>
+            </div>
+
+        </div> 
+
+        <div class="modal fade" id="kmkModal" tabindex="-1" role="dialog" aria-labelledby="kmkModalLabel" aria-hidden="true">
+            <div class="modal-dialog" role="document">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="kmkModalLabel">Sijil Mencipta Logo KMK</h5>
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+                    <div class="modal-body">
+                        <img src="img/sijil1.jpg" alt="Sijil Mencipta Logo KMK" class="img-fluid">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="modal fade" id="chessModal" tabindex="-1" role="dialog" aria-labelledby="chessModalLabel" aria-hidden="true">
+            <div class="modal-dialog" role="document">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="chessModalLabel">Online Chess Tournament</h5>
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+                    <div class="modal-body">
+                        <img src="img/sijil2.jpg" alt="Online Chess Tournament" class="img-fluid">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="modal fade" id="chess2Modal" tabindex="-1" role="dialog" aria-labelledby="chess2ModalLabel" aria-hidden="true">
+            <div class="modal-dialog" role="document">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="chess2ModalLabel">Chess Championship</h5>
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+                    <div class="modal-body">
+                        <img src="img/sijil3.jpg" alt="Chess Championship" class="img-fluid">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="modal fade" id="pengkaryaModal" tabindex="-1" role="dialog" aria-labelledby="pengkaryaModalLabel" aria-hidden="true">
+            <div class="modal-dialog" role="document">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="pengkaryaModalLabel">Pertandingan Pengkarya Muda</h5>
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+                    <div class="modal-body">
+                        <img src="img/sijil4.jpg" alt="Pertandingan Pengkarya Muda" class="img-fluid">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="modal fade" id="chess3Modal" tabindex="-1" role="dialog" aria-labelledby="chess3ModalLabel" aria-hidden="true">
+            <div class="modal-dialog" role="document">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="chess3ModalLabel">All Star Youth</h5>
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+                    <div class="modal-body">
+                        <img src="img/sijil5.jpg" alt="All Star Youth" class="img-fluid">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="modal fade" id="chess4Modal" tabindex="-1" role="dialog" aria-labelledby="chess4ModalLabel" aria-hidden="true">
+            <div class="modal-dialog" role="document">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="chess4ModalLabel">Lichess Application Online</h5>
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+                    <div class="modal-body">
+                        <img src="img/sijil6.jpg" alt="Lichess Application Online" class="img-fluid">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <footer>
+        <div class="footer-info">
+            <p>
+                🌐 Recommended: Latest Chrome, Firefox, or Edge |
+                🖥️ Resolution: 1280x720 or higher
+            </p>
+            <p class="last-updated">
+                📅 Last Updated: 06 December 2025
+            </p>
+        </div>
+        <center>
+            <p>&copy; 2025 Zaiyani Zarli. Copyright. All rights reserved.</p>
+        </center>
+    </footer>
+
+</body>
+
+</html>

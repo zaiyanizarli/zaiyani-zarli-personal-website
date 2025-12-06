@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About</title>
+    
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    
+    <style>
+        /* --- General and Navigation Styles --- */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #add8e6;
+        }
+        header {
+            background-color: #ffffff;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            margin-bottom: 20px;
+        }
+        .logo {
+            font-weight: bold;
+            font-size: 24px;
+        }
+        nav a {
+            margin: 0 15px;
+            text-decoration: none;
+            color: #333;
+            font-size: 14px;
+        }
+        nav a:hover {
+            color: #007bff;
+        }
+        nav a.active {
+            color: #007bff;
+            font-weight: bold;
+        }
+        
+        /* --- New Layout Styles (Side-by-Side) --- */
+        .main-content-wrapper {
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            padding: 20px;
+            gap: 20px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .profile-container {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .resume-image-space {
+            flex: 1;
+            min-width: 300px;
+            background-color: #f0f8ff;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            border: 2px dashed #ccc;
+            text-align: center;
+            min-height: 700px; 
+            display: flex; 
+            flex-direction: column;
+            justify-content: flex-start;
+            align-items: center;
+        }
+        
+        .resume-image-space img {
+            width: 100%;
+            height: auto;
+            max-width: 100%;
+            display: block;
+            border-radius: 8px;
+            cursor: zoom-in;
+        }
+        
+        /* Styles for the Profile Details Table */
+        .profile-table {
+            width: 100%;
+            border-collapse: collapse;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            border-radius: 10px;
+            overflow: hidden;
+            background-color: #fff;
+        }
+        .profile-table th, .profile-table td {
+            border: 1px solid #e0e0e0;
+            padding: 15px;
+            text-align: left;
+        }
+        .profile-table th {
+            background-color: #87ceeb;
+            color: #333;
+            text-align: center;
+        }
+        
+        /* Cell styles for Photo and Experience content */
+        .profile-photo-cell {
+            width: 35%;
+            max-width: 150px;
+            padding: 0;
+            border: none;
+        }
+        .profile-photo-cell img {
+            width: 100%;
+            height: auto;
+            display: block;
+            /* Applying border radius only to the bottom-left corner now */
+            border-bottom-left-radius: 10px;
+            cursor: zoom-in;
+        }
+        .experience-content-cell {
+            width: 65%;
+            padding-left: 15px;
+            vertical-align: top;
+            /* Apply border radius only to the top-right and bottom-right corners */
+            border-top-right-radius: 10px; 
+            border-bottom-right-radius: 10px;
+        }
+        
+        .profile-list ul {
+            list-style-type: disc;
+            padding-left: 20px;
+            margin: 0;
+        }
+        .profile-list li {
+            padding: 5px 0;
+        }
+
+        /* Styling for the video container (optional, but good practice) */
+        .video-cell {
+            padding: 15px;
+            text-align: center;
+        }
+        .video-cell video {
+            max-width: 100%;
+            height: auto;
+            border-radius: 5px;
+        }
+
+        /* 📌 UPDATED FOOTER STYLES */
+        footer {
+            margin-top: 40px;
+            padding: 15px 20px; /* Increased padding */
+            background-color: #ffffff;
+            border-top: 1px solid #ccc;
+            text-align: center; /* Center everything in the footer */
+            font-size: 0.9em;
+            color: #555;
+        }
+        .footer-info {
+            margin-bottom: 10px; /* Space between the info lines and copyright */
+            padding-bottom: 10px;
+            border-bottom: 1px dashed #eee;
+        }
+        .footer-info p {
+            margin: 5px 0;
+        }
+        .last-updated {
+            font-style: italic;
+            color: #777;
+        }
+        
+        /* Style for the Zoomed Modal Image */
+        #imageModal .modal-content {
+            background-color: transparent;
+            border: none;
+        }
+        #imageModal .modal-body {
+            text-align: center;
+            cursor: zoom-out;
+        }
+        #modalImage {
+            max-width: 100%;
+            max-height: 80vh;
+            display: block;
+            margin: 0 auto;
+        }
+
+        /* Mobile/Responsiveness adjustments */
+        @media (max-width: 768px) {
+            .main-content-wrapper {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .profile-container, .resume-image-space {
+                max-width: 100%;
+            }
+            /* Adjust table cell styles for stacking on mobile */
+            .profile-table td {
+                width: 100%;
+                max-width: 100%;
+                display: block;
+            }
+            .profile-photo-cell img {
+                 border-radius: 10px 10px 0 0; /* Rounded corners only on top */
+            }
+            .experience-content-cell {
+                border-radius: 0 0 10px 10px; /* Rounded corners only on bottom */
+            }
+        }
+        @media (max-width: 500px) {
+            .footer-info p {
+                /* Makes recommended and resolution stack on tiny screens */
+                display: block; 
+                line-height: 1.4;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">ZAIYANI ZARLI</div>
+        <nav>
+            <a href="home.html">Home</a>
+            <a href="about.html" class="active">About</a>
+            <a href="education.html">Education</a>
+            <a href="skills.html">Skills</a>
+            <a href="contact.html">Contacts</a>
+            <a href="achievement.html">Achievement</a>
+        </nav>
+        <div class="icons"></div>
+    </header>
+
+    <div class="main-content-wrapper">
+        
+        <div class="profile-container">
+            <table class="profile-table">
+                
+                <tr>
+                    <th colspan="2" style="background-color: #87ceeb; text-align: center;">My Experience</th>
+                </tr>
+                
+                <tr>
+                    <td class="profile-photo-cell">
+                          <a href="#" data-toggle="modal" data-target="#imageModal" data-imgsrc="profile.jpg">
+                            <img src="img/profile.jpg" alt="My Photo">
+                        </a>
+                    </td>
+                    <td class="experience-content-cell" style="vertical-align: top;">
+                        <ul style="list-style-type: disc; padding-left: 20px; margin-top: 0;">
+                            <li>Participated in the school-level marching parade</li>
+                            <li>Took part in the sports house parade</li>
+                            <li>Competed in a logo designing competition for the club</li>
+                            <li>Served as the assistant treasurer of the Young Doctors Club</li> 
+                            <li>Competed in chess at state, national, and international levels</li>
+                        </ul>
+                    </td>
+                </tr>
+                
+                <tr>
+                    <th colspan="2" style="background-color: #87ceeb; text-align: center;">Social Media</th>
+                </tr>
+                <tr>
+                    <td colspan="2">
+                        <p>Hey its me! Check Me Out on:</p>
+                        <ul>
+                            <li><a href="https://www.instagram.com/zynzrl?igsh=Y2o2aGN5cjY3amsx" target="_blank">Instagram</a></li>
+                            <li><a href="https://www.facebook.com/zaiyani.zarli.77?mibextid=kFxxJD" target="_blank">Facebook</a></li>
+                            <li><a href="https://www.linkedin.com/in/zaiyani-zarli-zulkifli-37aa48389?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank">LinkedIn</a></li>
+                        </ul>
+                    </td>
+                </tr>
+
+                <tr>
+                    <th colspan="2" style="background-color: #87ceeb; text-align: center;">Video Showcase</th>
+                </tr>
+                <tr>
+                    <td colspan="2" class="video-cell">
+                        <p>A brief showcase about me:</p>
+                        <video controls>
+                            <source src="video/aboutme.mp4" type="video/mp4">
+                        </video>
+                    </td>
+                </tr>
+                </table>
+        </div>
+
+        <div class="resume-image-space">
+            <h2><p>MY RESUME</p></h2>
+             <a href="#" data-toggle="modal" data-target="#imageModal" data-imgsrc="resume.jpg">
+                <img src="img/resume.jpg" alt="A4 Resume">
+            </a>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-info">
+            <p>
+                🌐 Recommended: Latest Chrome, Firefox, or Edge |
+                🖥️ Resolution: 1280x720 or higher
+            </p>
+            <p class="last-updated">
+                📅 Last Updated: 06 December 2025
+            </p>
+        </div>
+        <center>
+            <p>&copy; 2025 Zaiyani Zarli. Copyright. All rights reserved.</p>
+        </center>
+    </footer>
+
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.5.4/dist/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+
+    <div class="modal fade" id="imageModal" tabindex="-1" role="dialog" aria-labelledby="imageModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-xl modal-dialog-centered" role="document">
+            <div class="modal-content">
+                <div class="modal-body" data-dismiss="modal">
+                    <img id="modalImage" src="" alt="Zoomed Image">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        $('#imageModal').on('show.bs.modal', function (event) {
+            var button = $(event.relatedTarget);
+            var imageSrc = button.data('imgsrc');
+            var modal = $(this);
+            modal.find('#modalImage').attr('src', imageSrc);
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contacts</title>
+    <style>
+        /* Your original CSS styles (base structure maintained) */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            /* 📌 FIX: Changed background-color to match the blue theme */
+            background-color: #add8e6;
+        }
+        header {
+            background-color: #FFFFFF;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            margin-bottom: 20px;
+        }
+        .logo {
+            font-weight: bold;
+            font-size: 24px;
+        }
+        nav a {
+            margin: 0 15px;
+            text-decoration: none;
+            color: #333;
+            font-size: 14px;
+        }
+        nav a:hover {
+            color: #007bff;
+        }
+        nav a.active {
+            color: #007bff;
+            font-weight: bold;
+        }
+        
+        /* --- Styles for the Contacts Content (Container and Form) --- */
+        .contact-container { /* Renamed for clarity */
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 30px;
+            background-color: #fff;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            border-radius: 10px;
+        }
+        .contact-container h2 {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #333;
+        }
+        
+        /* Form Styling */
+        .form-group {
+            margin-bottom: 20px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        input[type="text"],
+        input[type="email"],
+        textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            box-sizing: border-box; /* Ensures padding doesn't widen the input */
+            font-family: Arial, sans-serif;
+        }
+        textarea {
+            resize: vertical;
+        }
+        .submit-button {
+            background-color: #007bff;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            width: 100%;
+        }
+        .submit-button:hover {
+            background-color: #0056b3;
+        }
+        
+        /* Referees Section Styling (to look like a box/card) */
+        .referees-box {
+            margin-top: 30px;
+            padding: 20px;
+            border: 1px solid #eee;
+            border-radius: 8px;
+            background-color: #f8f8f8;
+        }
+        .referees-box h3 {
+            color: #007bff;
+            margin-top: 0;
+            border-bottom: 2px solid #ccc;
+            padding-bottom: 10px;
+        }
+        .referee-detail {
+            margin-bottom: 10px;
+            line-height: 1.5;
+        }
+        .referee-detail strong {
+            display: inline-block;
+            width: 120px; /* Aligns the data points */
+        }
+
+        /* 📌 UPDATED FOOTER STYLES */
+        footer {
+            margin-top: 40px;
+            padding: 15px 20px; /* Increased padding */
+            background-color: #ffffff;
+            border-top: 1px solid #ccc;
+            text-align: center; /* Center everything in the footer */
+            font-size: 0.9em;
+            color: #555;
+        }
+        .footer-info {
+            margin-bottom: 10px; /* Space between the info lines and copyright */
+            padding-bottom: 10px;
+            border-bottom: 1px dashed #eee;
+        }
+        .footer-info p {
+            margin: 5px 0;
+        }
+        .last-updated {
+            font-style: italic;
+            color: #777;
+        }
+        @media (max-width: 500px) {
+            .footer-info p {
+                /* Makes recommended and resolution stack on tiny screens */
+                display: block; 
+                line-height: 1.4;
+            }
+        }
+
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">ZAIYANI ZARLI</div>
+        <nav>
+            <a href="home.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="education.html">Education</a>
+            <a href="skills.html">Skills</a>
+            <a href="contact.html" class="active">Contacts</a> <a href="achievement.html">Achievement</a>
+        </nav>
+        <div class="icons">
+        </div>
+    </header>
+
+    <div class="contact-container">
+        <h2>📧 Get In Touch</h2>
+        
+        <section id="contact-form">
+            <h3>Send a Message</h3>
+            <form action="submit_form.php" method="POST"> 
+                <div class="form-group">
+                    <label for="name">Name:</label>
+                    <input type="text" id="name" name="name" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email:</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="subject">Subject:</label>
+                    <input type="text" id="subject" name="subject">
+                </div>
+                <div class="form-group">
+                    <label for="message">Message:</label>
+                    <textarea id="message" name="message" rows="5" required></textarea>
+                </div>
+                <button type="submit" class="submit-button">Submit Message</button>
+            </form>
+        </section>
+
+        <section id="referees-info" class="referees-box">
+            <h3>References Available Upon Request</h3>
+            <p>For professional inquiries, please contact the following individuals directly.</p>
+            
+            <div class="referee-detail">
+                <strong>Referee 1:</strong> [MAHADI BIN MAHMOOD]
+            </div>
+            <div class="referee-detail">
+                <strong>Contact:</strong> [mahadi147@uitm.edu.my]
+            </div>
+            <div class="referee-detail">
+                <strong>Phone Number:</strong> [04-456 2605]
+            </div>
+        </section>
+        
+    </div>
+
+    <footer>
+        <div class="footer-info">
+            <p>
+                🌐 Recommended: Latest Chrome, Firefox, or Edge |
+                🖥️ Resolution: 1280x720 or higher
+            </p>
+            <p class="last-updated">
+                📅 Last Updated: 06 December 2025
+            </p>
+        </div>
+        <center>
+            <p>&copy; 2025 Zaiyani Zarli. Copyright. All rights reserved.</p>
+        </center>
+    </footer>
+
+</body>
+</html>
